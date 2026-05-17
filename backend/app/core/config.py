@@ -8,9 +8,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     DATABASE_URL_SYNC: str
 
-
     model_config = SettingsConfigDict(
-        env_file=f"{BASE_DIR}/.env"
+        env_file=f"{BASE_DIR}/.env",
+        extra="ignore"
     )
 
 

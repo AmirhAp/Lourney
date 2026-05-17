@@ -1,6 +1,6 @@
-from app.models.step import Step
+from app.modules.roadmap.models import RoadmapPrompt
 
 
 __all__ = [
-    "Step",
+    "RoadmapPrompt",
 ]
