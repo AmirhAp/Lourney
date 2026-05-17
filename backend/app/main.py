@@ -1,7 +1,17 @@
 from fastapi import FastAPI
+from contextlib import asynccontextmanager
+from app.api.health import app as health_router
+from app.db.session import engine
 
-app = FastAPI()
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    await engine.dispose()
+
+
+
+app = FastAPI(lifespan=lifespan)
+
+app.include_router(health_router)
